@@ -147,10 +147,7 @@ struct WikiHomeView: View {
                 .padding(.horizontal)
 
                 // End searchBar
-                
-                
-            
-                
+
             }
             .foregroundStyle(.white)
             .animation(.linear, value: searchResults)

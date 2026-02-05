@@ -1,149 +1,175 @@
 import SwiftUI
 
 struct ProfileView : View {
+    
+    @EnvironmentObject var progress: QuizProgressStore
+    
     var body: some View {
+        
+        
         //        Button(action: {
         //
         //        },label:{
         NavigationStack{
+            
+            
             ZStack{
+                
                 Color(.primaryBlue)
                     .ignoresSafeArea()
                 
-                VStack{
+                
+                VStack (spacing:14) {
+                    Image (.jeanclaudevandamn)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 99, height: 99)
+                        .clipShape(Circle())
+                        .foregroundColor(.white)
+                    
+                    Text("JEAN CLAUDE")
+                        .font(.title2)
+                        .bold()
+                        .foregroundColor(.white)
+                        .padding(.bottom, 50)
                     
                     
-                    VStack (spacing:45) {
-                        Image (.pandora)
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 99, height: 99)
-                            .clipShape(Circle())
-                            .foregroundColor(.white)
+                    //                        NavigationLink("Modifier le profil") {
+                    //
+                    //
+                    //                        }
+                    
+                    
+                    
+                    VStack(alignment:.leading){
                         
-                        Text("prenom et nom")
-                            .font(.title2)
-                            .bold()
-                            .foregroundColor(.white)
-                        NavigationLink("Modifier le profil") {
-
-                        }
+                        Text("Mes statistiques : ")
+                            .font(.title)
                         
+                        // MARK: premiere card
                         
-                        
-                        VStack(alignment:.leading){
-                            
-                            
-                            
-                            Text("MES STATISTIQUES")
-                            
-                                .padding()
-                            HStack{
-                            }
-                            // MARK: premiere card
-                            
-                            HStack{
-                                VStack{
+                        HStack(spacing: 20){
+                            VStack{
+                                
+                                
+                                ZStack(alignment:.topLeading){
                                     
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .stroke(.secondaryBlue, lineWidth: 4)
+                                        .frame(width: 95,height: 140)
                                     
-                                    ZStack{
+                                    VStack(alignment:.leading){
+                                        Text("5 ")
+                                            .font(.system(size:70))
+                                            .padding(.leading)
+                                            .fontWeight(.bold)
+                                            .foregroundStyle(.secondaryBlue)
+                                        Text("Quiz")
+                                            .padding(.leading)
+                                            .fontWeight(.semibold)
+                                        Text("fais")
+                                            .padding(.leading)
+                                            .fontWeight(.semibold)
                                         
-                                        RoundedRectangle(cornerRadius: 12)
-                                            .stroke(.blue, lineWidth: 4)
-                                        
-                                            .frame(width: 120,height: 160)
-                                        VStack{
-                                            Text("5 ")
-                                                .font(.system(size:70))
-                                            Text("QUIZ")
-                                            VStack{
-                                                Text("FAIS")
-                                            }
-                                        }}
-                                }
-                                HStack{
-                                    
-                                    ZStack{
-                                        // MARK: deuxieme card
-                                        
-                                        RoundedRectangle(cornerRadius: 12)
-                                            .stroke(.blue, lineWidth: 4)
-                                        
-                                            .frame(width: 120,height: 160 )
-                                        VStack {
-                                            
-                                            Text("96%")
-                                                .font(.system(size:50))
-                                                .foregroundStyle(.white)
-                                            
-                                            Text("bonnes")
-                                                .foregroundStyle(.white)
-                                            
-                                            VStack{
-                                                Text("REPONSES")
-                                                    .foregroundStyle(.white)
-                                            }
-                                        }
-                                    }
-                                    
-                                    HStack{
-                                        
-                                        ZStack{
-                                            // MARK: Troisieme card
-                                            
-                                            RoundedRectangle(cornerRadius: 12)
-                                                .stroke(.blue, lineWidth: 4)
-                                                .frame(width: 120, height: 160)
-                                            VStack{
-                                                Text("3")
-                                                    .font(.system(size:70))
-                                                Text("Quiz" )
-                                                VStack{
-                                                    Text ("PAR")
-                                                    Text("semaine")
-                                                }
-                                                
-                                            }
-                                            
-                                        }
                                     }
                                 }
                             }
+                            
+                            ZStack(alignment:.topLeading){
+                                // MARK: deuxieme card
+                                
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(.gray, lineWidth: 4)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 140)
+                                
+                                VStack(alignment:.leading) {
+                                    
+                                    HStack {
+                                        
+                                        Text("96")
+                                            .font(.system(size:70))
+                                            .foregroundStyle(.white)
+                                            .padding(.leading)
+                                        
+                                        Text("%")
+                                            .font(.system(size:20))
+                                            .fontWeight(.heavy)
+                                            .padding(.top, 33)
+                                        
+                                    }
+                                    
+                                    
+                                    Text("de bonnes")
+                                        .foregroundStyle(.white)
+                                        .padding(.leading)
+                                    
+                                    VStack{
+                                        Text("rÃ©ponses")
+                                            .foregroundStyle(.white)
+                                            .padding(.leading)
+                                    }
+                                    
+                                }
+                            }
+                            
+                            ZStack(alignment:.topLeading){
+                                // MARK: Troisieme card
+                                
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(.gray, lineWidth: 4)
+                                    .frame(width: 95, height: 140)
+                                    .padding(.trailing)
+                                
+                                
+                                
+                                VStack(alignment:.leading){
+                                    Text("3")
+                                        .font(.system(size:70))
+                                        .padding(.leading)
+                                    Text("Quiz par" )
+                                        .padding(.leading)
+                                    Text("semaine")
+                                        .padding(.leading)
+                                    
+                                    
+                                }
+                            }
                         }
-                        .frame(maxWidth: .infinity)
-                        .padding()
                         
-                        // info
+                        Text ("Mes quiz faits :")
+                            .padding(.top, 20)
+                            .font(.title)
                         
-                    }
-                    
-                    
-                    Section("Informations") {
-                        NavigationLink {
-                            
-                        } label: {
-                            
-                            Label("jeanemail.com" , systemImage: "bell")
-                        }
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 20) {
+                                
+                                ForEach(quizzes.filter { progress.isCompleted($0) } ){ quiz in
+                                    QuizCardView(quiz: quiz)
+                                        .overlay(alignment: .topTrailing) {
+                                            if progress.isCompleted(quiz) {
+                                                Image(systemName: "checkmark.circle.fill")
+                                                    .foregroundStyle(.green)
+                                                    .padding(6)
+                                            }
+                                            
+                                        }
+                                }
+                            }
+                        } .padding(.bottom, 20)
                         
-                        NavigationLink{
-                            
-                        }label: {
-                            Label("confidentialitÃ©", systemImage:"lock")
-                        }
-                        NavigationLink{
-                            
-                        }label: {
-                            Label("mode sombre" , systemImage:"moon")
-                        }
+                        
                     }
                 }
                 
+                .padding(.leading)
             }
         }
-        
     }
 }
+
+
+
 
 
 
@@ -152,4 +178,5 @@ struct ProfileView : View {
 
 #Preview {
     ProfileView()
+        .environmentObject(QuizProgressStore(quizzes: quizzes))
 }

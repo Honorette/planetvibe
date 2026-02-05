@@ -21,8 +21,8 @@ struct EventCardView: View {
                 // Image
                 Image(event.image)
                     .resizable()
-                    .frame(width: 60, height: 60)
                     .scaledToFill()
+                    .frame(width: 60, height: 60)
                     .shadow(radius: 3, x: 3, y: 3)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                 
